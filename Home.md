@@ -10,6 +10,7 @@ Mosim task editor server is PHP + javascript implementation of task editing soft
 1. Download NginX http server: https://nginx.org/en/download.html - pick stable version for windows
 1. Extract the folder to directory you like for example c:\nginx
 1. Run the executable file nginx.exe if smartscreen monits that the file cannot be verified just allow the program to run. Within a few seconds the server in basic configuration should be running you can check it by entering http://localhost address to your web browser. It should show you similar page:
+![](https://raw.githubusercontent.com/wiki/Lappeenranta-University-of-Technology/mosim-task-editor-server/nginx.png)
 1. Now you need to install PHP which is server-side scripting language utilized by the task editor. You can download PHP from here: https://windows.php.net/download/ , Pick version 7.4 (or higher), threaded safe, zip archive https://windows.php.net/downloads/releases/php-7.4.15-Win32-vc15-x64.zip
 1. Unzip the content to folder of your choosing, to keep things simple c:\php would be a good choice.
 1. Now you need to change configuration of NginX to use PHP. First let's copy the index.php sample file from Install branch of this repository to nginx\html folder. This file shows just settings of php when it is served by the web server.
