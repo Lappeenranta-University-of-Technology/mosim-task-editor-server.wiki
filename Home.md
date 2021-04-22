@@ -50,10 +50,17 @@ this block should be within the first `server {}` block. This should be enough t
  - `mysqli.default_port` is what you set in MySQL installation,
  - `mysqli.default_host` is empty
  - `mysqli.default_user` is empty
- - `mysqli.default_pw` is empty, those values will be given directly by task editor when it makes connection to database and does not need to be given in the PHP configuration file.
+ - `mysqli.default_pw` is empty,
+those values will be given directly by task editor when it makes connection to database and does not need to be given in the PHP configuration file.
 there is also setting called `session.gc_maxlifetime` someplece lower in the file, this indicates how many seconds your logon session in task editor will be valid. if you do not want to log in frequently you can put here number as high as 86400 which is one day.
 uncomment `extension_dir =` parameter and set it to the ext folder in php folder, by default php assumes it is c:\php\ext, but even if you have installed PHP to this folder it is good to fill in this parameter value explicitly.
 
+# Task editor web site installation
+Once all the backend components are installed, the task editor web module can be used. Nginx uses c:\web\html as the default root folder for serving pages. This setting can be checked from nginx configuration file just search for `root` parameter. You can also define it to any folder you like that NginX has access to.
+1. Clone git repository with the task editor source to the root folder or download it as zip package and extract to the root folder.
+1. Finally database needs to be initialized for the task editor. In future it will be done through setup procedure, but currently this is a manual step. 
+1. Use the `install` branch of this repository to get database template sql file. Using HeidiSQL you can import it into the database. SQL file is a text file so you can just open it in a notepad anc copy paste content to HeidiSQL query dialog. After the database is initialized the web page should be available under http://localhost address.
+Be aware that database structure might change between versions of task editor in some cases making it backward incompatible, so everytime you update the main web page code check that the version.txt for SQL statements that should be executed on the database to update it to the new version.
 
 
 
