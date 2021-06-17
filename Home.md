@@ -56,7 +56,7 @@ those values will be given directly by task editor when it makes connection to d
 there is also setting called `session.gc_maxlifetime` someplece lower in the file, this indicates how many seconds your logon session in task editor will be valid. if you do not want to log in frequently you can put here number as high as 86400 which is one day.
 uncomment `extension_dir =` parameter and set it to the ext folder in php folder, by default php assumes it is c:\php\ext, but even if you have installed PHP to this folder it is good to fill in this parameter value explicitly.
 
-# Task editor web site installation
+# Task editor website installation
 Once all the backend components are installed, the task editor web module can be used. Nginx uses c:\web\html as the default root folder for serving pages. This setting can be checked from nginx configuration file just search for `root` parameter. You can also define it to any folder you like that NginX has access to.
 1. Clone git repository with the task editor source to the root folder or download it as zip package and extract to the root folder.
 1. Finally, database needs to be initialized for the task editor. This can be done through setup process that will run on the first access of the web page.
