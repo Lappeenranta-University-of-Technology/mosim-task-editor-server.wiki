@@ -42,8 +42,9 @@ PHP
 `            fastcgi_param  SCRIPT_FILENAME  $document_root$fastcgi_script_name;`<br>
 `            include        fastcgi_params;`<br>
 `        }`<br>
-this block should be within the first `server {}` block. This should be enough to let NginX use PHP. NginX does not interact with database directly so no configuration related to database needs to be done on the NginX side.
+this block should be within the first `server {}` block. This should be enough to let NginX use PHP. NginX does not interact with database directly so no configuration related to database needs to be done on the NginX side. Example configuration file for NginX is available at install branch. It should work out of the box without any modifications. The configuration example runs nginx on port 8080, so to access it you need to use http://localhost:8080 on your web browser.
 1. PHP is configured through `php.ini` file that is located in the installation directory. Out of the box there are two template php.ini files, one called `php.ini-development` and the other `php.ini-production`. The latter one uses strict settings and hides errors from appearing on the web pages. Therefore, it is better in case of single computer installation to use the development version. Simply rename the `php.ini-development` to `php.ini` for the PHP to use this configuration.
+1. You can use example php.ini available in the install branch, make sure you update all absolute paths to match your installation folder structure, alternatively keep reading and do modifications manualy.
 1. In `php.ini` file which you can open with any text editor, find `"upload_max_filesize"` parameter and change the default value of `2M` to `10M`. This is important to allow processing uploads of larger files. `10M` to `20M` should be sufficient for the MOSIM case as MMUs are uploaded in chunks that will not exceed even the default limit.
 1. Then find section with extensions searching for `"Dynamic Extensions"` enable - by removing semicolon from the beginning of the line - the following extensions: `bz2`, `gd2`, and `mysqli`.
 1. Below you will find detailed settings for each of the extension just look for `"[MySQLi]"` and verify the following settings in this section:
@@ -58,8 +59,8 @@ uncomment `extension_dir =` parameter and set it to the ext folder in php folder
 # Task editor web site installation
 Once all the backend components are installed, the task editor web module can be used. Nginx uses c:\web\html as the default root folder for serving pages. This setting can be checked from nginx configuration file just search for `root` parameter. You can also define it to any folder you like that NginX has access to.
 1. Clone git repository with the task editor source to the root folder or download it as zip package and extract to the root folder.
-1. Finally, database needs to be initialized for the task editor. In future it will be done through setup procedure, but currently this is a manual step. 
-1. Use the `install` branch of this repository to get database template sql file. Using HeidiSQL you can import it into the database. SQL file is a text file so you can just open it in a notepad anc copy paste content to HeidiSQL query dialog. After the database is initialized the web page should be available under http://localhost address.
+1. Finally, database needs to be initialized for the task editor. This can be done through setup process that will run on the first access of the web page.
+1. Alternatively you can use the `install` branch of this repository to get database template sql file. Using HeidiSQL you can import it into the database. SQL file is a text file so you can just open it in a notepad anc copy paste content to HeidiSQL query dialog. After the database is initialized the web page should be available under http://localhost address.
 Be aware that database structure might change between versions of task editor in some cases making it backward incompatible, so everytime you update the main web page code check that the version.txt for SQL statements that should be executed on the database to update it to the new version.
 
 
